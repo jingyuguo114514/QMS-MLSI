@@ -1,0 +1,204 @@
+\documentclass[11pt,reqno,letterpaper]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[expansion=false]{microtype}
+\usepackage{xcolor,etoolbox}
+\usepackage{mathrsfs,enumitem,needspace,booktabs}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\hypersetup{pdftitle={A logarithmic index bound for complete entropy contraction (Raw draft)},pdfauthor={Li Gao, Jingyu Guo}}
+\urlstyle{same}
+\setlength{\emergencystretch}{3em}
+\raggedbottom
+\allowdisplaybreaks[2]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\numberwithin{equation}{section}
+\newcommand{\N}{\mathcal N}
+\newcommand{\M}{\mathcal M}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\D}[2]{D\bigl(#1\,\big\|\,#2\bigr)}
+\newcommand{\gns}{\mathrm{GNS}}
+\newcommand{\kms}{\mathrm{KMS}}
+\newcommand{\cb}{\mathrm{cb}}
+\newcommand{\ac}{\alpha_{\mathrm c}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv\kern.04em:\kern.05em#1}}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Ran}{Ran}
+\DeclareMathOperator{\supp}{supp}
+\newcommand{\GG}{\lambda_{\gns}}
+\newcommand{\etac}{\eta_{\mathrm c}}
+\newcommand{\del}{\Delta_\Phi}
+\title[Logarithmic index bound]{A logarithmic index bound for complete entropy contraction\\[3pt]\normalfont\small Raw draft}
+\author[Curated by Li Gao $\cdot$ Jingyu Guo]{\textit{Curated by}~Li Gao\enspace$\cdot$\enspace Jingyu Guo}
+\date{}\thanks{\textbf{AI statement.} The authors used GPT-6.3 Astra in this work.}
+\begin{document}
+\maketitle\enlargethispage{12pt}
+\section{The logarithmic index bound}
+For a finite-dimensional quantum channel with a faithful equilibrium expectation, a single scalar comparison sharpens the last step of the Gao--Guo entropy contraction argument. Optimizing the mixture with equilibrium yields a semigroup lower bound with leading term $\GG/\log C$, where $C$ is the complete Pimsner--Popa index. The argument allows a nontracial equilibrium and requires no detailed balance.
+
+\par\smallskip\noindent\textbf{Setting.}
+Let $\Phi$ be a unital completely positive map on $\M=M_d(\mathbb C)$ and let $E:\M\to\N$ be a faithful conditional expectation onto a unital $*$-subalgebra. Assume that $\Phi E=E\Phi=E$. Subscripts $*$ denote trace preduals. For a faithful state $\omega=E_*\omega$, define
+\[
+ \|U\|_{2,\omega}^2=\Tr(\omega U^*U),\qquad
+ s=\|\Phi-E\|_{2,\omega\to 2,\omega}.
+\]
+We use the complete Pimsner--Popa index
+\[
+ C=C_{\cb}(E)=\inf\{c\geq 1:cE-\id\text{ is completely positive}\}.
+\]
+The ordinary index $C(E)$ only requires $cE-\id$ to be positive. We exclude $E=\id$, for which the relative entropy to equilibrium vanishes identically.
+
+For a state $\rho$ write $D(\rho\|\sigma)=\Tr\rho(\log\rho-\log\sigma)$ with the usual support convention and natural logarithms. Let $\etac(\Phi\mid E)$ be the smallest $\eta$ such that at every matrix level $m$ and for all joint states $\rho$,
+\[
+ D((\Phi_*\otimes\id_{M_m})\rho\|\sigma)\leq\eta D(\rho\|\sigma),
+ \qquad \sigma=(E_*\otimes\id_{M_m})\rho.
+\]
+
+\begin{theorem}[Channel and semigroup bounds]\label{main}
+For $C>1$ define
+\begin{equation}\label{beta}
+ \beta(C)=\sup_{0<r<1}\frac{(1-r)^2}{r}\,
+ \min\left\{-r-\log(1-r),\ r^2,\
+ \frac{r(C-1)-\log(1+r(C-1))}{C\log C-C+1}\right\}.
+\end{equation}
+If $s<1$, then
+\begin{equation}\label{chan}
+ \boxed{\displaystyle \etac(\Phi\mid E)\leq
+      \frac{1}{1+(1-s^2)\beta(C)} .}
+\end{equation}
+If $T_t=e^{t\LL}$ is a quantum Markov semigroup with $T_t E=ET_t=E$ and positive GNS gap $\GG$ relative to $E$, then its complete modified log-Sobolev constant, in the convention $e^{-2\ac t}$, satisfies
+\begin{equation}\label{mlsi}
+ \boxed{\displaystyle \ac\geq \GG\,\beta(C)
+        \ \geq\ \frac{\GG}{\log C+10}\quad(C\geq2).}
+\end{equation}
+In addition, $\beta(C)^{-1}\leq\log C+3+O(1/\log C)$ as $C\to\infty$. The unamplified estimates hold with $C(E)$ throughout.
+\end{theorem}
+
+\clearpage\section{Comparing the two relative entropies}
+
+The input to the channel argument is a reverse relative entropy with a mixed second argument. The next lemma compares it directly to the forward relative entropy of the unmixed state.
+
+\begin{lemma}[A scalar endpoint bound]\label{scalar}
+Let $\xi,\sigma$ be states with $\xi\leq C\sigma$, $C>1$. For $0<r<1$, put $\xi_r=(1-r)\sigma+r\xi$. Write $m_C(r)$ for the minimum in \eqref{beta}. Then
+\begin{equation}\label{compare}
+ D(\sigma\|\xi_r)\geq m_C(r)\,D(\xi\|\sigma).
+\end{equation}
+\end{lemma}
+\begin{proof}
+\textit{Reduction to one real variable.}
+Set $e_u(R\mid S)=\Tr(R-uS)_+$ and $H(u)=e_u(\xi\mid\sigma)$ for real $u$. This is a convex function, since
+\[
+ H(u)=\sup_{0\leq Q\leq\one}\Tr Q(\xi-u\sigma).
+\]
+It equals $1-u$ on $u\leq0$ and $0$ on $u\geq C$. Its distributional second derivative $\mu$ is a probability measure on $[0,C]$ with mean one, and
+\[
+ H(u)=\int (x-u)_+\,d\mu(x).
+\]
+For positive $u$, $e_u(\sigma\mid\xi)=uH(1/u)+1-u=\int(1-ux)_+\,d\mu(x)$.
+The positive-part formula of Frenkel \cite[Theorem~6]{F} gives
+\begin{equation}\label{frenkel}
+ D(R\|S)=\int_1^\infty
+ \left[\frac{e_u(R\mid S)}u+\frac{e_u(S\mid R)}{u^2}\right]du
+\end{equation}
+for states $R,S$. Replacing $\xi$ by $\xi_r$ pushes $\mu$ forward by $x\mapsto 1+r(x-1)$, since $e_u(\xi_r\mid\sigma)=rH((u-1+r)/r)$. Applying \eqref{frenkel} and integrating the scalar positive parts therefore yields
+\[
+ D(\xi\|\sigma)=\int g(x)\,d\mu(x),\qquad
+ D(\sigma\|\xi_r)=\int f_r(x)\,d\mu(x),
+\]
+where $g(x)=x\log x-x+1$ and $f_r(x)=r(x-1)-\log(1+r(x-1))$. For example, the reverse expression follows by integrating, for $y=1+r(x-1)>0$,
+\[
+ \int_1^\infty\left[\frac{(1-uy)_+}{u}+\frac{(y-u)_+}{u^2}\right]du
+ =y-1-\log y.
+\]
+This is the scalar comparison method of \cite[Proposition~2.3]{GZ} applied to the mixed reverse ratio.
+
+\textit{Endpoint calculation.}
+Set $m=\min\{f_r(0),\,r^2,\,f_r(C)/g(C)\}$ and $h=f_r-mg$. Both $h(1)$ and $h'(1)$ vanish. The function
+\[
+ \frac{f_r''(x)}{g''(x)}=\frac{r^2x}{(1-r+rx)^2}
+\]
+increases up to $(1-r)/r$ and decreases thereafter. Its superlevel set at $m$ contains $1$. Thus $h$ is convex on an interval containing $1$ and concave on either remaining interval in $[0,C]$. It is nonnegative on the convex interval by tangency at $1$, and on the outer intervals by concavity and the endpoint values $h(0),h(C)\geq0$. Integrating proves \eqref{compare}.
+\end{proof}
+
+\clearpage\section{From the channel estimate to complete MLSI}
+
+\subsection{One step}
+Fix a matrix level, suppress identity maps, and write $\sigma=E_*\rho$, $\xi=\Phi_*\rho$. Compatibility implies $\Phi_*\sigma=\sigma$ and $E_*\xi=\sigma$. Thus $\xi\leq C\sigma$. The GNS norm $s$ is independent of the faithful $E_*$-invariant state and unchanged by amplification \cite[Proposition~2.2]{GG}.
+
+For $0<r<1$, put $\rho_r=(1-r)\sigma+r\rho$ and define
+\[
+ \del(\zeta)=D(\zeta\|\sigma)-D(\Phi_*\zeta\|\sigma).
+\]
+Work first with faithful $\rho$. Convexity of $\del$ \cite[Lemma~2.5]{GG} and $\del(\sigma)=0$ give $\del(\rho_r)\leq r\del(\rho)$. The key estimate from \cite[Lemma~3.2]{GG} applies since $\rho_r\geq(1-r)E_*\rho_r$. Consequently
+\begin{align}
+ r\del(\rho)
+ &\geq(1-r)^2(1-s^2)\,D(\sigma\|\Phi_*\rho_r)\notag\\
+ &\geq(1-r)^2(1-s^2)\,m_C(r)D(\xi\|\sigma).\label{oneshot}
+\end{align}
+The second line is Lemma~\ref{scalar}, as $\Phi_*\rho_r=\xi_r$. Dividing by $r$, optimizing, and adding $D(\xi\|\sigma)$ to the resulting inequality proves \eqref{chan}. Approximation by faithful states is legitimate because
+$D(\rho\|E_*\rho)=D(\rho\|\omega)-D(E_*\rho\|\omega)$ is continuous. At level $m$ one uses $\omega\otimes\one_m/m$. The unamplified argument only uses $\xi\leq C(E)\sigma$.
+
+\subsection{Continuous time}
+Let $T_t=e^{t\LL}$ be as in Theorem~\ref{main}. Define
+\[
+ \GG=\inf_{\substack{EU=0\\U\ne0}}
+ \frac{-\Re\Tr(\omega U^*\LL(U))}{\Tr(\omega U^*U)}.
+\]
+The range of $E$ is fixed and $\ker E$ is invariant. Since $E$ is an orthogonal projection for the GNS inner product, differentiating $\|T_h U\|_{2,\omega}^2$ on $\ker E$ yields $\|T_h-E\|_{2,\omega\to2,\omega}\leq e^{-\GG h}$. With $h=t/k$, iterating \eqref{chan} gives, at every matrix level,
+\[
+ D(T_{t*}\rho\|\sigma)
+ \leq \left[1+\bigl(1-e^{-2\GG t/k}\bigr)\beta(C)\right]^{-k}
+ D(\rho\|\sigma).
+\]
+Let $k\to\infty$. The factor tends to $e^{-2\GG\beta(C)t}$, which proves the first inequality of \eqref{mlsi}.
+
+\subsection{Where the estimate changes}
+Gao and Guo \cite[Eq.~(3.7)]{GG} take $r=1/2$ and compare two successive entropy ratios. Their argument gives
+\[
+ \ac\geq \frac{1-\log2}{4(1+\log C)}\,\GG .
+\]
+In \eqref{oneshot}, the mixed reverse entropy is compared directly with the output entropy. This permits $r$ to decrease with the index. The GNS criterion and the upper bound $\ac\leq\GG$ are due to \cite[Corollary~1.3]{GG1}.
+
+\clearpage\section{Explicit constants and the large-index limit}
+
+Write $L=\log C$ and $d(C)=C\log C-C+1$. We verify the second inequality of \eqref{mlsi} by giving a choice of $r$ in each of two ranges.
+
+\subsection{Moderate indices}
+For $2\leq C\leq e^4$, use $r=2/5$. By Lemma~\ref{scalar}, $m_C(r)$ equals the infimum of $f_r/g$ over $[0,C]$, with the ratio extended at $1$. Thus $m_C(r)\geq m_{e^4}(r)$. At $e^4$ the three entries in \eqref{beta} are respectively $0.1108256\ldots$, $0.16$ and $0.1112200\ldots$. Hence
+\[
+ \beta(C)\geq\frac9{10}\left(\log\frac53-\frac25\right)
+ >0.0997>\frac{1}{10+\log 2}\geq\frac{1}{10+L}.
+\]
+
+\subsection{Large indices}
+For $L\geq4$ take $r=2/(L+3)$ and $y=r(C-1)$. The exponential series gives
+$2(e^L-1)\geq 2L+L^2+L^3/9$, so $1+y\geq (L+3)^2/9$. Since $\log(1+y)\leq y/\sqrt{1+y}$ for $y\geq0$ (use $2\sinh(v/2)\geq v$ with $v=\log(1+y)$), we have
+\[
+ y-\log(1+y)\geq \frac{2L(C-1)}{(L+3)^2}
+ \geq \frac{r^2}{2}\,d(C).
+\]
+The last step uses $C-1\geq L$. Also $-r-\log(1-r)\geq r^2/2$. It follows that
+\[
+ \frac1{\beta(C)}
+ \leq\frac{(L+3)^3}{(L+1)^2}
+ =L+7+\frac{12}{L+1}+\frac{8}{(L+1)^2}\leq L+10.
+\]
+
+\subsection{Asymptotic choice}
+Instead let $r=2/L$ as $L\to\infty$. The first entry of the minimum in \eqref{beta} is $2/L^2+8/(3L^3)+O(L^{-4})$, the second is $4/L^2$, and the third equals $2/[L(L-1)]+O(e^{-L})$. The third is eventually smallest. Substitution yields
+\[
+ \frac1{\beta(C)}\leq\frac{L-1}{(1-2/L)^2}+O(L^3e^{-L})
+ =L+3+\frac{8}{L}+O(L^{-2}).
+\]
+For comparison, the tracial subfactor argument in \cite[Theorem~3.5 and Remark~3.6]{LWW} gives a denominator $L+1+o(1)$. The present estimate allows general faithful equilibrium expectations on matrices. No optimality of the additive constant is asserted.
+
+\raggedright\begin{thebibliography}{GG1}
+\bibitem[F]{F} P.~E. Frenkel. \emph{Integral formula for quantum relative entropy implies data processing inequality}. \href{https://doi.org/10.22331/q-2023-09-07-1102}{Quantum \textbf{7} (2023), 1102}.
+\bibitem[GG1]{GG1} L. Gao and J. Guo. \emph{Relative entropy decay via BKM coercivity for quantum Markov semigroups}. \arxiv{2609.15902v1} (2026).
+\bibitem[GG]{GG} L. Gao and J. Guo. \emph{Tight entropy contraction beyond detailed balance}. \arxiv{2609.24953v1} (2026).
+\bibitem[GZ]{GZ} L. Gao and L. Zhao. \emph{Tight entropy contraction of generalized quantum depolarization}. \arxiv{2608.19685v1} (2026).
+\bibitem[LWW]{LWW} Z. Liu, J. Wan and J. Wu. \emph{Entropy contraction for bimodule quantum Markov semigroups}. \arxiv{2612.15001v1} (2026).
+\end{thebibliography}
+\end{document}
